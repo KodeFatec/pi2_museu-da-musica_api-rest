@@ -24,9 +24,11 @@ async function validarMusicaExistente(idMusica) {
 }
 
 async function validarFavoritoNaoCadastrado(idMusica, { req }) {
+  const idUsuario = req.usuario?.id_usuario || req.body?.id_usuario;
+  if (!idUsuario) return;
   const [favoritos] = await pool.execute(
     "SELECT id_usuario FROM musica_favorita WHERE id_usuario = ? AND id_musica = ?",
-    [req.body.id_usuario, idMusica],
+    [idUsuario, idMusica],
   );
 
   if (favoritos.length > 0) {
@@ -36,12 +38,9 @@ async function validarFavoritoNaoCadastrado(idMusica, { req }) {
 
 const validarMusicaFavorita = [
   body("id_usuario")
-    .exists({ checkFalsy: true })
-    .withMessage("O id do usuário é obrigatório")
-    .bail()
-    .isInt({ min: 1 })
-    .withMessage("O id do usuário deve ser um número inteiro positivo")
-    .toInt()
+    .optional()
+    .isString()
+    .withMessage("O id do usuário deve ser um texto válido")
     .bail()
     .custom(validarUsuarioExistente),
   body("id_musica")
