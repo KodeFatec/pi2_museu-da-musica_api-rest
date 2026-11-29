@@ -1,4 +1,5 @@
-require("dotenv").config();
+require("dotenv")
+  .config();
 const express = require("express");
 const path = require("path");
 
@@ -71,9 +72,10 @@ app.use("/museus", require("./routes/museu.routes"));
 app.use("/salas", require("./routes/sala.routes"));
 
 app.use((req, res) => {
-  res.status(404).json({
-    erro: "Rota não encontrada",
-  });
+  res.status(404)
+    .json({
+      erro: "Rota não encontrada",
+    });
 });
 
 app.use((erro, req, res, next) => {
@@ -93,10 +95,11 @@ app.use((erro, req, res, next) => {
       mensagem = "Este e-mail já está cadastrado";
     }
 
-    return res.status(409).json({
-      erro: mensagem,
-      detalhes: [{ campo, mensagem }],
-    });
+    return res.status(409)
+      .json({
+        erro: mensagem,
+        detalhes: [{ campo, mensagem }],
+      });
   }
   if (
     erro?.code === "ER_NO_REFERENCED_ROW_2" ||
@@ -109,7 +112,8 @@ app.use((erro, req, res, next) => {
       });
   }
   console.error(erro);
-  return res.status(500).json({ erro: "Erro interno do servidor" });
+  return res.status(500)
+    .json({ erro: "Erro interno do servidor" });
 });
 
 module.exports = app;
