@@ -2,7 +2,7 @@ const { body } = require("express-validator");
 const { pool } = require("../config/database");
 
 async function validarIsrcUnico(isrc, { req }) {
-  const idMusica = req.params.id;
+  const idMusica = req.params.id ?? null;
 
   const [musicas] = await pool.execute(
     "SELECT id_musica FROM musica WHERE isrc = ? AND (? IS NULL OR id_musica <> ?)",
@@ -15,7 +15,7 @@ async function validarIsrcUnico(isrc, { req }) {
 }
 
 async function validarSpotifyUriUnico(spotifyUri, { req }) {
-  const idMusica = req.params.id;
+  const idMusica = req.params.id ?? null;
 
   const [musicas] = await pool.execute(
     "SELECT id_musica FROM musica WHERE spotify_uri = ? AND (? IS NULL OR id_musica <> ?)",
@@ -28,7 +28,7 @@ async function validarSpotifyUriUnico(spotifyUri, { req }) {
 }
 
 async function validarYoutubeVideoIdUnico(youtubeVideoId, { req }) {
-  const idMusica = req.params.id;
+  const idMusica = req.params.id ?? null;
 
   const [musicas] = await pool.execute(
     "SELECT id_musica FROM musica WHERE youtube_video_id = ? AND (? IS NULL OR id_musica <> ?)",

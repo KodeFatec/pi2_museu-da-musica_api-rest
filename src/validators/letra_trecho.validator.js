@@ -42,7 +42,15 @@ const validarLetraTrecho = [
     .withMessage("O tempo de fim do trecho é obrigatório")
     .bail()
     .matches(/^\d{2}:\d{2}:\d{2}$/)
-    .withMessage("O tempo de fim deve estar no formato HH:MM:SS"),
+    .withMessage("O tempo de fim deve estar no formato HH:MM:SS")
+    .bail()
+    .custom((tempo_fim, { req }) => {
+      const tempo_inicio = req.body.tempo_inicio;
+      if (tempo_fim <= tempo_inicio) {
+        throw new Error("O tempo de fim deve ser posterior ao tempo de início");
+      }
+      return true;
+    }),
 
   body("ordem")
     .exists({ checkFalsy: true })

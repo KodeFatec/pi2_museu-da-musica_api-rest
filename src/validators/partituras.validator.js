@@ -83,9 +83,9 @@ const validarPartitura = [
     .exists({ checkFalsy: true })
     .withMessage("O id do usuário responsável pelo cadastro é obrigatório")
     .bail()
-    .isInt({ min: 1 })
+    .isUUID()
     .withMessage(
-      "O id do usuário responsável pelo cadastro deve ser um número inteiro positivo",
+      "O id do usuário responsável pelo cadastro deve ser um UUID válido",
     )
     .toInt()
     .bail()
